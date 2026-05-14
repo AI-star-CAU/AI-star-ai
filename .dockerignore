@@ -1,0 +1,14 @@
+.git/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.dashboard_state.json
+.llm_server.pid
+.phase2_store.json
+logs/
+runtime/
+models/
+test-results/
+.tmp-playwright/

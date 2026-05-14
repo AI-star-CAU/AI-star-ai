@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIT Dashboard</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=20260514-4" />
+  <script src="/assets/dashboard.js?v=20260514-4" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <hgroup>
+        <h1>AIT Dashboard</h1>
+        <p class="dashboard-subtitle">Control the local AIT worker for development.</p>
+      </hgroup>
+
+      <nav class="header-links" aria-label="Project links">
+        <a href="https://github.com/AI-star-CAU/AI-star-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/swagger">Swagger</a>
+      </nav>
+
+      <aside class="header-pills" aria-label="Current server status">
+        <span id="modePill" class="pill on">Active</span>
+        <span id="statePill" class="pill off">Stopped</span>
+      </aside>
+    </header>
+
+    <section class="layout-grid" aria-label="Dashboard controls">
+      <section class="panel stack" aria-labelledby="statusHeading">
+        <h2 id="statusHeading" class="section-heading">System</h2>
+
+        <dl class="status-list">
+          <dt>Server</dt>
+          <dd id="serverMode">-</dd>
+          <dt>User</dt>
+          <dd id="userEmail">-</dd>
+          <dt>Role</dt>
+          <dd id="role">-</dd>
+          <dt data-admin-only hidden>Worker URL</dt>
+          <dd id="workerUrl" data-admin-only hidden>-</dd>
+          <dt data-admin-only hidden>PID</dt>
+          <dd id="pid" data-admin-only hidden>-</dd>
+          <dt data-admin-only hidden>PyTorch</dt>
+          <dd id="torch" data-admin-only hidden>-</dd>
+          <dt>Model</dt>
+          <dd id="modelName">-</dd>
+          <dt>Backend</dt>
+          <dd id="backend">-</dd>
+          <dt>Device</dt>
+          <dd id="device">-</dd>
+          <dt>Last Changed</dt>
+          <dd id="lastChanged">-</dd>
+        </dl>
+
+        <menu class="button-grid two" aria-label="Worker controls">
+          <li><button id="startBtn" class="primary" type="button">Start</button></li>
+          <li><button id="stopBtn" class="danger" type="button">Stop</button></li>
+        </menu>
+
+        <menu id="adminControls" class="button-grid two" data-admin-only hidden aria-label="Admin controls">
+          <li><button id="activateBtn" type="button">Activate</button></li>
+          <li><button id="deactivateBtn" class="danger" type="button">Deactivate</button></li>
+        </menu>
+
+        <menu class="button-grid" aria-label="Status controls">
+          <li><button id="refreshBtn" type="button">Refresh</button></li>
+        </menu>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel stack" aria-labelledby="promptHeading">
+        <h2 id="promptHeading" class="section-heading">Test Prompt</h2>
+
+        <label class="field-label" for="prompt">Prompt</label>
+        <textarea id="prompt">Explain how the AIT dashboard should be used during development. Mention when to start or stop the local worker, how to send a test prompt, and how to read the worker log.</textarea>
+
+        <p class="options">
+          <label class="number-field" for="maxTokens">
+            Max tokens
+            <input id="maxTokens" type="number" min="32" max="2048" step="32" value="512" />
+          </label>
+        </p>
+
+        <menu class="button-grid three" aria-label="Prompt controls">
+          <li><button id="sendBtn" class="primary" type="button">Send Test Prompt</button></li>
+          <li><button id="clearBtn" type="button">Clear</button></li>
+          <li data-admin-only hidden><button id="logsBtn" type="button">Reload Logs</button></li>
+        </menu>
+
+        <output id="output" class="output" aria-live="polite"></output>
+      </section>
+    </section>
+
+    <section id="logsSection" class="panel stack" data-admin-only hidden aria-labelledby="logsHeading">
+      <header class="section-header">
+        <h2 id="logsHeading" class="section-heading">Worker Log</h2>
+        <span id="logPath" class="muted"></span>
+      </header>
+      <pre id="logs" class="log-output"></pre>
+    </section>
+  </main>
+</body>
+</html>

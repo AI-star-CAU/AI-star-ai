@@ -1,0 +1,62 @@
+name: aistar-ai
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aistar-ai:local
+    env_file:
+      - .env
+    environment:
+      AISTAR_AI_LOG_DIR: /app/logs
+      AISTAR_AI_STATE_DIR: /app/runtime
+      AISTAR_AI_CUDA_VISIBLE_DEVICES: ${AISTAR_AI_CONTAINER_CUDA_VISIBLE_DEVICES:-0}
+      NVIDIA_VISIBLE_DEVICES: ${AISTAR_AI_DOCKER_GPU:-1}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    command:
+      - python
+      - dashboard.py
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8765"
+      - --worker-host
+      - 127.0.0.1
+      - --worker-port
+      - "8101"
+    ports:
+      - "127.0.0.1:${AISTAR_AI_DASHBOARD_PORT:-8765}:8765"
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs
+      - aistar-runtime:/app/runtime
+      - huggingface-cache:/root/.cache/huggingface
+      - vllm-cache:/root/.cache/vllm
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids:
+                - "${AISTAR_AI_DOCKER_GPU:-1}"
+              capabilities:
+                - gpu
+    shm_size: "16gb"
+    restart: unless-stopped
+    stop_grace_period: 45s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/status', timeout=5).read()"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  aistar-runtime:
+  huggingface-cache:
+  vllm-cache:

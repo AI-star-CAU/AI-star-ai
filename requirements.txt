@@ -1,1 +1,6 @@
 torch>=2.2
+numpy
+transformers>=4.57.0
+huggingface-hub>=0.34.0
+qwen-vl-utils>=0.0.14
+vllm

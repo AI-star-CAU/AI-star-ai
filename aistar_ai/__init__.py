@@ -1,4 +1,4 @@
-"""AI-star local AI server package."""
+"""AIT local AI server package."""
 
 __all__ = ["__version__"]
 

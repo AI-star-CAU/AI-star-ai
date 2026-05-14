@@ -6,3 +6,12 @@ __pycache__/
 *.log
 logs/
 .llm_server.pid
+.dashboard_state.json
+.phase2_store.json
+
+# Local model checkpoints
+models/
+
+# Cloudflare tunnel credential files are secrets. Keep YAML config templates in git,
+# but never commit tunnel credential JSON.
+deploy/cloudflared/*.json

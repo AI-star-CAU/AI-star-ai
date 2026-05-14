@@ -1,0 +1,16 @@
+tunnel: 9236837e-722b-4ca3-8337-fc9a01f694e8
+credentials-file: /etc/cloudflared/9236837e-722b-4ca3-8337-fc9a01f694e8.json
+
+ingress:
+  - hostname: ait.hanbin5.com
+    service: http://127.0.0.1:8765
+    # Required for dashboard user/admin detection. Fill audTag with the Access
+    # application's Audience (AUD) tag before installing this file.
+    # originRequest:
+    #   access:
+    #     required: true
+    #     teamName: hanbin5
+    #     audTag:
+    #       - <ACCESS_APP_AUD_TAG>
+
+  - service: http_status:404

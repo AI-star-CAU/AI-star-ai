@@ -1,0 +1,17 @@
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: ait.hanbin5.com
+    service: http://127.0.0.1:8765
+    # Required if the dashboard needs to know the authenticated Access user.
+    # Fill audTag with the Access application's Audience (AUD) tag from
+    # Zero Trust > Access > Applications > your app.
+    # originRequest:
+    #   access:
+    #     required: true
+    #     teamName: hanbin5
+    #     audTag:
+    #       - <ACCESS_APP_AUD_TAG>
+
+  - service: http_status:404

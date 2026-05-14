@@ -1,0 +1,19 @@
+[Unit]
+Description=AIT dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hanbin5
+Group=hanbin5
+WorkingDirectory=/home/hanbin5/Research/Software-Engineering/AI-star-ai
+EnvironmentFile=/home/hanbin5/Research/Software-Engineering/AI-star-ai/.env
+ExecStart=/home/hanbin5/Research/Software-Engineering/AI-star-ai/.venv/bin/python /home/hanbin5/Research/Software-Engineering/AI-star-ai/dashboard.py --host 127.0.0.1 --port 8765 --worker-host 127.0.0.1 --worker-port 8101
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target
